@@ -1,18 +1,171 @@
 <div align="center">
 
+<img src="docs/readme/icon.png" width="128" alt="ScryTab app icon">
+
 # ScryTab
 
-A macOS window switcher.
+**Command-Tab, rebuilt for how you actually work.**
+
+A fast, free window switcher for macOS. Every window, filtered your way, one keystroke away.
+
+[![Latest release](https://img.shields.io/github/v/release/Ajanth/scry-tab?label=release)](https://github.com/Ajanth/scry-tab/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Ajanth/scry-tab/total)](https://github.com/Ajanth/scry-tab/releases)
+![macOS 11 or later](https://img.shields.io/badge/macOS-11%2B-blue)
+[![Licence: GPL-3.0](https://img.shields.io/badge/licence-GPL--3.0-blue)](LICENCE.md)
+
+[**Download for macOS**](https://github.com/Ajanth/scry-tab/releases/latest) ·
+[Website](https://scrytab.pages.dev/) ·
+[Changelog](changelog.md) ·
+[Issues](https://github.com/Ajanth/scry-tab/issues)
+
+<img src="docs/readme/style-titles.png" width="400" alt="ScryTab switcher in the Titles style: a compact list of Chrome, Finder and Settings with Finder selected">
+<img src="docs/readme/style-app-icons.png" width="400" alt="ScryTab switcher in the App Icons style: a row of large Chrome, Finder and Settings icons with Settings selected">
 
 </div>
 
-[Download ScryTab](https://github.com/Ajanth/scry-tab/releases/latest) ·
-[Website](https://scrytab.pages.dev/) ·
-[Source](https://github.com/Ajanth/scry-tab) ·
-[Issues](https://github.com/Ajanth/scry-tab/issues)
+macOS switches between *apps*. ScryTab switches between *windows*: press <kbd>⌘</kbd><kbd>Tab</kbd>
+and pick the exact window you want, on any Space or screen. It opens instantly, searches as you
+type, and shows only the windows each shortcut is set up to show.
 
-This is the canonical source and release repository. See [contributing](docs/contributing.md)
-for the maintainer-led contribution policy.
+## Install
+
+1. [Download the latest `.dmg`](https://github.com/Ajanth/scry-tab/releases/latest).
+2. Open it and drag ScryTab to your Applications folder.
+3. Launch ScryTab and grant the Accessibility permission when asked.
+4. Press <kbd>⌘</kbd><kbd>Tab</kbd>.
+
+Free, with no trial, account, or paid tier. Runs on macOS 11 Big Sur or later, on Apple silicon
+and Intel. Signed with a Developer ID, notarized by Apple, and it keeps itself up to date.
+
+## Features
+
+### One shortcut per workflow
+
+Create up to nine shortcuts, each with its own trigger, filters, look, and ordering. By default
+<kbd>⌘</kbd><kbd>Tab</kbd> shows every window and <kbd>⌥</kbd><kbd>Tab</kbd> shows the windows
+of the current app. Add one for the current Space only, or one for a single screen.
+
+<img src="docs/readme/settings-controls.png" width="760" alt="Controls settings showing two shortcuts, with filters for applications, Spaces and screens">
+
+Each shortcut can filter by app, Space, and screen, decide what happens to minimized, hidden,
+fullscreen, and windowless entries, and sort by recent focus, creation order, or name.
+
+### Focus Sets
+
+Name a group of apps, give it a shortcut such as <kbd>⌥</kbd><kbd>1</kbd>, and open a switcher
+that contains only those apps. Press the shortcut again to cycle within the set.
+
+<img src="docs/readme/settings-focus-sets.png" width="760" alt="Focus Sets settings listing two named sets, each with its own shortcut and included applications">
+
+### Search as you type
+
+Press <kbd>S</kbd> while the switcher is open and type. Search covers app names and window
+titles, tolerates typos, matches acronyms, and handles CJK text, emoji, and diacritics. Any
+shortcut can be set to open straight into search.
+
+### Two styles, previewed live
+
+**Titles** is a compact list for busy workspaces. **App Icons** is a grid of large icons for
+quick recognition. Both come in three sizes with light, dark, and system themes, and the
+settings show a live preview before you commit. Each shortcut can use a different style.
+
+<img src="docs/readme/settings-appearance.png" width="760" alt="Appearance settings with style, size and theme controls beside a live preview of the switcher">
+
+### And more
+
+- **Close without leaving.** Press <kbd>W</kbd> or middle-click to close the selected window.
+- **Exceptions.** Hide an app, hide windows by title, or pause ScryTab while a remote desktop
+  or virtual machine is in front. Common remote and VM apps are preset.
+- **Mouse friendly.** Click to focus, click outside to dismiss, and drag files onto a window.
+- **Searchable settings.** Type in the Settings sidebar to jump to any option.
+- **Portable settings.** Export, import, or reset your configuration.
+- **Optional menu bar icon.** Hide it, and reach Settings by launching ScryTab again.
+- **Seven languages.** English, French, German, Japanese, Russian, Simplified Chinese, and
+  Spanish.
+
+## Keyboard
+
+These are the defaults while the switcher is open. Change them in **Settings → Controls**.
+
+| Key | Action |
+| --- | --- |
+| <kbd>Tab</kbd> | Next window |
+| <kbd>⇧</kbd> | Previous window |
+| <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move the selection |
+| <kbd>S</kbd> | Search |
+| <kbd>W</kbd> | Close the selected window |
+| <kbd>Return</kbd>, or release <kbd>⌘</kbd> | Focus the selected window |
+| <kbd>Esc</kbd> | Cancel |
+
+## Permissions and privacy
+
+ScryTab asks for one permission: **Accessibility**, which macOS requires for listing, focusing,
+and closing other apps' windows. It never asks for Screen Recording, and it never captures the
+contents of your windows.
+
+ScryTab contacts the network only to:
+
+- **Check for updates.** The request carries the app version, macOS version, processor
+  architecture, and language. You can switch to manual checks in Settings → General.
+- **Send crash reports**, and only if you opt in. ScryTab asks before it enables them.
+- **Send feedback** you write in the built-in form.
+
+Usage counts shown in the About pane are stored on your Mac and are not sent anywhere.
+
+## Command line
+
+With ScryTab running, call its binary to script the switcher:
+
+```bash
+/Applications/ScryTab.app/Contents/MacOS/ScryTab --list
+```
+
+| Flag | Result |
+| --- | --- |
+| `--list` | JSON list of window IDs and titles |
+| `--detailed-list` | The same list with app, bundle ID, Spaces, state, position, and size |
+| `--focus=<id>` | Focus a window by ID |
+| `--focusUsingLastFocusOrder=<index>` | Focus a window by how recently it was used |
+| `--show=<index>` | Open the switcher for a shortcut, counting from 0 |
+
+## FAQ
+
+**I press <kbd>⌘</kbd><kbd>Tab</kbd> and the macOS switcher still appears.**
+ScryTab needs the Accessibility permission to take over the shortcut. Open System Settings →
+Privacy & Security → Accessibility, turn ScryTab on, and launch it again.
+
+**Why are there no window thumbnails?**
+Thumbnails require Screen Recording access to everything on your screen. ScryTab is designed to
+work without it.
+
+**I hid the menu bar icon. How do I open Settings?**
+Launch ScryTab again from Applications or Spotlight, and Settings opens.
+
+**Is ScryTab on the Mac App Store?**
+No, and it will not be. It is distributed here and on the [website](https://scrytab.pages.dev/).
+
+**How do I uninstall it?**
+Settings → General → Uninstall ScryTab…
+
+## Build from source
+
+```bash
+git clone https://github.com/Ajanth/scry-tab.git
+cd scry-tab
+scripts/codesign/setup_local.sh
+xcodebuild -project scry-tab.xcodeproj -scheme Debug -configuration Debug -derivedDataPath DerivedData
+```
+
+`setup_local.sh` creates a local self-signed certificate so macOS keeps the Accessibility
+permission between builds. [docs/contributing.md](docs/contributing.md) covers the project
+layout and tooling.
+
+## Feedback and contributing
+
+This is the canonical source and release repository. Bug reports and suggestions are welcome in
+the [issue tracker](https://github.com/Ajanth/scry-tab/issues) or through the feedback form in
+the app. The project is maintainer-led and does not accept unsolicited pull requests; see
+[contributing](docs/contributing.md) for the policy.
 
 ## Licence
 
