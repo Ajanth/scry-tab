@@ -18,8 +18,8 @@ A fast, free window switcher for macOS. Every window, filtered your way, one key
 [Changelog](changelog.md) ·
 [Issues](https://github.com/Ajanth/scry-tab/issues)
 
-<img src="docs/readme/style-titles.png" width="400" alt="ScryTab switcher in the Titles style: a compact list of Chrome, Finder and Settings with Finder selected">
-<img src="docs/readme/style-app-icons.png" width="400" alt="ScryTab switcher in the App Icons style: a row of large Chrome, Finder and Settings icons with Settings selected">
+<img src="docs/readme/style-titles.png" width="400" alt="Preview of the Titles style: a compact list of Chrome, Finder and Settings with Finder selected">
+<img src="docs/readme/style-app-icons.png" width="400" alt="Preview of the App Icons style: a row of large Chrome, Finder and Settings icons with Settings selected">
 
 </div>
 
@@ -35,24 +35,27 @@ type, and shows only the windows each shortcut is set up to show.
 4. Press <kbd>⌘</kbd><kbd>Tab</kbd>.
 
 Free, with no trial, account, or paid tier. Runs on macOS 11 Big Sur or later, on Apple silicon
-and Intel. Signed with a Developer ID, notarized by Apple, and it keeps itself up to date.
+and Intel. Signed with a Developer ID and notarized by Apple. Updates are built in: check
+manually, or let ScryTab check and install them for you.
 
 ## Features
 
 ### One shortcut per workflow
 
 Create up to nine shortcuts, each with its own trigger, filters, look, and ordering. By default
-<kbd>⌘</kbd><kbd>Tab</kbd> shows every window and <kbd>⌥</kbd><kbd>Tab</kbd> shows the windows
-of the current app. Add one for the current Space only, or one for a single screen.
+<kbd>⌘</kbd><kbd>Tab</kbd> shows windows from every app and <kbd>⌥</kbd><kbd>Tab</kbd> shows the
+windows of the current app. Add one for the visible Spaces only, or one for the screen you are
+working on.
 
 <img src="docs/readme/settings-controls.png" width="760" alt="Controls settings showing two shortcuts, with filters for applications, Spaces and screens">
 
-Each shortcut can filter by app, Space, and screen, decide what happens to minimized, hidden,
-fullscreen, and windowless entries, and sort by recent focus, creation order, or name.
+Each shortcut can limit windows to the current app or to other apps, to visible or hidden
+Spaces, and to one screen. It can show, hide, or move to the end minimized, hidden, fullscreen,
+and windowless entries, and sort by recent focus, creation order, or name.
 
 ### Focus Sets
 
-Name a group of apps, give it a shortcut such as <kbd>⌥</kbd><kbd>1</kbd>, and open a switcher
+Name a group of apps, give it a shortcut such as <kbd>⌘</kbd><kbd>2</kbd>, and open a switcher
 that contains only those apps. Press the shortcut again to cycle within the set.
 
 <img src="docs/readme/settings-focus-sets.png" width="760" alt="Focus Sets settings listing two named sets, each with its own shortcut and included applications">
@@ -73,9 +76,11 @@ settings show a live preview before you commit. Each shortcut can use a differen
 
 ### And more
 
-- **Close without leaving.** Press <kbd>W</kbd> or middle-click to close the selected window.
-- **Exceptions.** Hide an app, hide windows by title, or pause ScryTab while a remote desktop
-  or virtual machine is in front. Common remote and VM apps are preset.
+- **Close without leaving.** Press <kbd>W</kbd> to close the selected window, or middle-click
+  any window in the switcher.
+- **Exceptions.** Hide an app, hide windows by title, or have ScryTab ignore its shortcuts
+  while a chosen app is in front. Common remote desktop and virtual machine apps are preset to
+  be left alone when they are fullscreen.
 - **Mouse friendly.** Click to focus, click outside to dismiss, and drag files onto a window.
 - **Searchable settings.** Type in the Settings sidebar to jump to any option.
 - **Portable settings.** Export, import, or reset your configuration.
@@ -85,7 +90,8 @@ settings show a live preview before you commit. Each shortcut can use a differen
 
 ## Keyboard
 
-These are the defaults while the switcher is open. Change them in **Settings → Controls**.
+These are the defaults while the switcher is open. Apart from the arrow keys, you can change
+them in **Settings → Controls**.
 
 | Key | Action |
 | --- | --- |
@@ -94,7 +100,7 @@ These are the defaults while the switcher is open. Change them in **Settings →
 | <kbd>←</kbd> <kbd>→</kbd> <kbd>↑</kbd> <kbd>↓</kbd> | Move the selection |
 | <kbd>S</kbd> | Search |
 | <kbd>W</kbd> | Close the selected window |
-| <kbd>Return</kbd>, or release <kbd>⌘</kbd> | Focus the selected window |
+| <kbd>Return</kbd>, or release the held modifier | Focus the selected window |
 | <kbd>Esc</kbd> | Cancel |
 
 ## Permissions and privacy
@@ -105,12 +111,13 @@ contents of your windows.
 
 ScryTab contacts the network only to:
 
-- **Check for updates.** The request carries the app version, macOS version, processor
-  architecture, and language. You can switch to manual checks in Settings → General.
+- **Check for updates**, when you ask it to or after you allow automatic checks. The request
+  identifies only the app and its version.
 - **Send crash reports**, and only if you opt in. ScryTab asks before it enables them.
-- **Send feedback** you write in the built-in form.
 
-Usage counts shown in the About pane are stored on your Mac and are not sent anywhere.
+The feedback form sends nothing by itself: it opens a prefilled issue on GitHub in your
+browser, where you decide whether to post it. Usage counts shown in the About pane are stored
+on your Mac and are not sent anywhere.
 
 ## Command line
 
@@ -125,27 +132,32 @@ With ScryTab running, call its binary to script the switcher:
 | `--list` | JSON list of window IDs and titles |
 | `--detailed-list` | The same list with app, bundle ID, Spaces, state, position, and size |
 | `--focus=<id>` | Focus a window by ID |
-| `--focusUsingLastFocusOrder=<index>` | Focus a window by how recently it was used |
-| `--show=<index>` | Open the switcher for a shortcut, counting from 0 |
+| `--focusUsingLastFocusOrder=<index>` | Focus a window by how recently it was used; 0 is the current window |
+| `--show=<index>` | Open the switcher for one of your shortcuts, counting from 0 |
 
 ## FAQ
 
-**I press <kbd>⌘</kbd><kbd>Tab</kbd> and the macOS switcher still appears.**
-ScryTab needs the Accessibility permission to take over the shortcut. Open System Settings →
-Privacy & Security → Accessibility, turn ScryTab on, and launch it again.
+### I press ⌘Tab and the macOS switcher still appears
 
-**Why are there no window thumbnails?**
+ScryTab needs the Accessibility permission to take over the shortcut. Open System Settings →
+Privacy & Security → Accessibility and turn ScryTab on.
+
+### Why are there no window thumbnails?
+
 Thumbnails require Screen Recording access to everything on your screen. ScryTab is designed to
 work without it.
 
-**I hid the menu bar icon. How do I open Settings?**
+### I hid the menu bar icon. How do I open Settings?
+
 Launch ScryTab again from Applications or Spotlight, and Settings opens.
 
-**Is ScryTab on the Mac App Store?**
+### Is ScryTab on the Mac App Store?
+
 No, and it will not be. It is distributed here and on the [website](https://scrytab.pages.dev/).
 
-**How do I uninstall it?**
-Settings → General → Uninstall ScryTab…
+### How do I uninstall it?
+
+Open Settings → General and choose Uninstall ScryTab…
 
 ## Build from source
 
@@ -157,15 +169,14 @@ xcodebuild -project scry-tab.xcodeproj -scheme Debug -configuration Debug -deriv
 ```
 
 `setup_local.sh` creates a local self-signed certificate so macOS keeps the Accessibility
-permission between builds. [docs/contributing.md](docs/contributing.md) covers the project
-layout and tooling.
+permission between builds.
 
 ## Feedback and contributing
 
 This is the canonical source and release repository. Bug reports and suggestions are welcome in
 the [issue tracker](https://github.com/Ajanth/scry-tab/issues) or through the feedback form in
-the app. The project is maintainer-led and does not accept unsolicited pull requests; see
-[contributing](docs/contributing.md) for the policy.
+the app, which opens a GitHub issue. The project is maintainer-led and does not accept
+unsolicited pull requests; see [contributing](docs/contributing.md) for the policy.
 
 ## Licence
 
