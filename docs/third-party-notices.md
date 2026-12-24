@@ -10,7 +10,7 @@ License: <https://creativecommons.org/licenses/by/4.0/>. Its upstream source is 
 non-build files are removed and local Swift Package Manager metadata is supplied. The complete
 vendored source is included in each ScryTab Corresponding Source archive.
 
-## Sparkle 2.9.1
+## Sparkle 2.9.6
 
 Copyright (c) 2006-2013 Andy Matuschak.
 Copyright (c) 2009-2013 Elgato Systems GmbH.
