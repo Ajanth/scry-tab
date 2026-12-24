@@ -10,7 +10,7 @@
 set -euo pipefail
 . "$(dirname "$0")/lib/common.sh"
 
-UPSTREAM_VERSION="2.9.1"
+UPSTREAM_VERSION="2.9.6"
 RELEASE_URL="https://github.com/sparkle-project/Sparkle/releases/download/${UPSTREAM_VERSION}/Sparkle-${UPSTREAM_VERSION}.tar.xz"
 GIT_URL="https://github.com/sparkle-project/Sparkle.git"
 DEST="vendor/Sparkle"
@@ -120,17 +120,13 @@ SPARKLE_PUBLIC_HEADERS=(
     SUInstallerLauncher+Private.h
 )
 
-# Build a lookup of public-header basenames.
-declare -A IS_PUBLIC=()
-for h in "${SPARKLE_PUBLIC_HEADERS[@]}"; do IS_PUBLIC[$h]=1; done
-
 # Walk every .h in the 6 library directories. Route public headers to include/Sparkle/,
 # everything else to internal/.
 for dir in Sparkle Autoupdate Downloader InstallerConnection InstallerLauncher InstallerStatus; do
     for src in "$TMP/src/$dir"/*.h; do
         [ -e "$src" ] || continue
         base="$(basename "$src")"
-        if [ -n "${IS_PUBLIC[$base]:-}" ]; then
+        if [[ " ${SPARKLE_PUBLIC_HEADERS[*]} " == *" $base "* ]]; then
             cp "$src" "$DEST/Sources/Sparkle/include/Sparkle/"
         else
             cp "$src" "$DEST/Sources/Sparkle/internal/"
@@ -247,8 +243,8 @@ let package = Package(
                 .define("GENERATE_APPCAST_BUILD_LEGACY_DSA_SUPPORT", to: "0"),
                 // String constants the library references at runtime. We don't embed XPC services.
                 .define("SPARKLE_BUNDLE_IDENTIFIER", to: "\"org.sparkle-project.Sparkle\""),
-                .define("CURRENT_PROJECT_VERSION", to: "\"2054\""),
-                .define("MARKETING_VERSION", to: "\"2.9.1\""),
+                .define("CURRENT_PROJECT_VERSION", to: "\"2061\""),
+                .define("MARKETING_VERSION", to: "\"2.9.6\""),
                 .define("SPARKLE_RELAUNCH_TOOL_NAME", to: "\"Autoupdate\""),
                 .define("SPARKLE_INSTALLER_PROGRESS_TOOL_NAME", to: "\"Updater\""),
                 .define("SPARKLE_INSTALLER_PROGRESS_TOOL_BUNDLE_ID", to: "\"org.sparkle-project.Sparkle.Updater\""),
