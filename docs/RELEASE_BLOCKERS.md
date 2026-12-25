@@ -41,6 +41,13 @@ The repository-scoped `scrytab-local` runner is registered and online with the l
 launchd service with a dedicated installation and work directory, separate from the Convobee
 runners. Self-hosted jobs do not consume GitHub-hosted runner minutes.
 
+GitHub deletes a runner registration that stays disconnected for too long. On 2026-12-25 the
+registration was gone and the service had stopped; the runner was re-registered with the same
+name and labels (`config.sh --replace`), its launchd service restarted, and the smoke workflow
+passed ([run 51797686292](https://github.com/Ajanth/scry-tab/actions/runs/51797686292)). Because
+the repository is now public and this runner is a personal Mac, workflow runs from fork pull
+requests require approval for all outside contributors.
+
 The release workflow is manual-only, restricted to `main`, and targets the dedicated runner label.
 It uses `DEVELOPER_DIR` instead of changing the Mac's global Xcode selection, exposes secrets only
 to the steps that need them, imports the Developer ID into a per-run keychain, and deletes both the
@@ -81,10 +88,9 @@ GitHub assets exist. Deleting a GitHub release does not mutate a static Cloudfla
 so a future withdrawal must still clear both files; normal publication no longer requires editing
 version strings in three separate website files.
 
-Release `v0.4.0` is now current with its DMG, Sparkle ZIP, and Corresponding Source; `v0.3.0`
-remains available as the previous public release. The live manifest names the `v0.4.0` DMG and
-source archive, the single-item appcast encloses the matching ZIP, all three direct asset URLs
-return 200, and the landing page enables its download controls. Public releases and tags `v0.0.3`
+Release `v0.4.1` is now current with its DMG, Sparkle ZIP, and Corresponding Source; `v0.4.0`
+and `v0.3.0` remain available as previous public releases. The live manifest names the `v0.4.1`
+DMG and source archive, and the single-item appcast encloses the matching ZIP. Public releases and tags `v0.0.3`
 through `v0.1.2` were deleted on 2026-08-13; their former asset URLs return 404.
 
 ---
@@ -120,12 +126,13 @@ It still needs a first-run test on a Mac that has never run ScryTab:
 
 ## 🟡 B6 — Sparkle runtime update remains unproven
 
-The live single-item appcast now advertises `v0.4.0`; its enclosure length matches the public ZIP,
+The live single-item appcast now advertises `v0.4.1`; its enclosure length matches the public ZIP,
 and the release job generated its EdDSA signature through the verified keypair and signing path
 (see [D5](#done)). Future release jobs replace the website feed only after the matching public ZIP
-exists. `v0.4.0` is available to already-installed older copies, so the runtime path — an installed
+exists. `v0.4.1` is available to already-installed older copies, so the runtime path — an installed
 app fetching, validating, downloading, and installing the update — can now be exercised on an
-existing Mac. Fresh installations now use Sparkle's built-in permission request instead of enabling
+existing Mac. An update from `v0.4.0` is installed by that copy's Sparkle 2.9.1; the vendored
+2.9.6 installer is first exercised by the update after `v0.4.1`. Fresh installations now use Sparkle's built-in permission request instead of enabling
 periodic checks by default; existing persisted update choices remain intact. The clean-install
 consent path is tracked under B5, while this blocker still covers a complete signed runtime update.
 
@@ -280,6 +287,14 @@ Cloudflare deployed appcast commit `c9c1f8b` and manifest commit `83541c7`; the 
 release is non-draft with exactly the DMG, ZIP, and source tarball. B5 and B6 remain open because
 this does not replace their manual clean-machine and installed-updater checks.
 
+[Release run 51797746073](https://github.com/Ajanth/scry-tab/actions/runs/51797746073) published
+`v0.4.1` from semantic-release commit `128a9ef` in 5 minutes 53 seconds on 2026-12-25; it ships
+the vendored Sparkle 2.9.6 update. Every workflow step passed. The repository's release verifier
+then downloaded all three public assets and passed their SHA-256 digests, strict nested
+signatures, Team ID, bundle ID, Gatekeeper, staple, Corresponding Source, manifest,
+enclosure-length, and EdDSA-signature-presence checks. Cloudflare's website repository received
+appcast commit `66c4057` and manifest commit `4c03d19`. B5 and B6 remain open.
+
 The public release and its `scrytab-public` tag were later withdrawn on 2026-08-08 because the
 source archive bundled Apple `notarytool`, stale proprietary wording, an incomplete xcbeautify
 notice, and private operational files. That run remains useful historical pipeline evidence.
@@ -371,15 +386,14 @@ Repeat the publication, clean-install, and update steps with corrected future re
    - `ScryTab-<version>.dmg` — signed, notarized, stapled
    - `ScryTab-<version>.zip` — what Sparkle downloads
    - `ScryTab-<version>-source.tar.gz` — GPL Corresponding Source
-3. ✅ Current `v0.4.0` and previous `v0.3.0` have all three assets publicly available in
-   `Ajanth/scry-tab` with verified digests (B11). Legacy public URLs stay available from the
+3. ✅ Current `v0.4.1` and previous `v0.4.0` have all three assets publicly available in
+   `Ajanth/scry-tab` with verified digests. Legacy public URLs stay available from the
    archived mirror; withdrawn releases remain withdrawn.
-4. ✅ `scrytab-cms` serves the `v0.4.0` release manifest and matching single-item Sparkle feed;
-   landing and source-page links resolve to public assets.
+4. ✅ `scrytab-cms` serves the `v0.4.1` release manifest and matching single-item Sparkle feed.
 5. ⬜ Install the corrected DMG on a clean Mac and work through
    [B5](#-b5--first-run-has-never-been-tested-on-a-clean-machine).
-6. ⬜ With `v0.3.0` installed, confirm the in-app updater finds, verifies, downloads, and installs
-   its now-published `v0.4.0` successor. This is the real runtime test of
+6. ⬜ With `v0.4.0` installed, confirm the in-app updater finds, verifies, downloads, and installs
+   its now-published `v0.4.1` successor. This is the real runtime test of
    [B6](#b6--sparkle-runtime-update-remains-unproven).
 
 `package_and_notarize_release.sh` self-checks with `spctl --assess` and `stapler validate`, and
