@@ -1,3 +1,10 @@
+## [0.4.1](https://github.com/Ajanth/scry-tab/compare/v0.4.0...v0.4.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** update vendored Sparkle to 2.9.6 ([45e99bf](https://github.com/Ajanth/scry-tab/commit/45e99bf))
+
 # [0.4.0](https://github.com/Ajanth/scry-tab/compare/v0.3.0...v0.4.0) (2026-09-20)
 
 
